@@ -1,3 +1,3 @@
-module example.com/second-app
+module example.com/investment-calculator
 
 go 1.26.2
