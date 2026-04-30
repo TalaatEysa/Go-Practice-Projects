@@ -1,9 +1,27 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
+const accountBalanceFile = "balance.txt"
+
+func writeBalanceToFile(balance float64) {
+	balanceText := fmt.Sprint(balance)
+	os.WriteFile(accountBalanceFile, []byte(balanceText), 0644)
+}
+
+func readBalanceFromFile() float64 {
+	data, _ := os.ReadFile(accountBalanceFile)
+	balanceText := string(data)
+	balance, _ := strconv.ParseFloat(balanceText, 64)
+	return balance
+}
 
 func main() {
-	accountBalance := 1000.0
+	accountBalance := readBalanceFromFile()
 	// for i := 0; i < 2; i++ {
 	for {
 		fmt.Println("Welcome to Go Bank!")
@@ -17,9 +35,10 @@ func main() {
 		fmt.Print("Your choice: ")
 		fmt.Scan(&choice)
 
-		if choice == 1 {
+		switch choice {
+		case 1:
 			fmt.Println("Your balance is:", accountBalance)
-		} else if choice == 2 {
+		case 2:
 			fmt.Print("Enter amount to deposit: ")
 			var depositAmount float64
 			fmt.Scan(&depositAmount)
@@ -29,24 +48,26 @@ func main() {
 			}
 			accountBalance += depositAmount
 			fmt.Println("Deposit successful! Your new balance is:", accountBalance)
-		} else if choice == 3 {
+			writeBalanceToFile(accountBalance)
+		case 3:
 			fmt.Print("Enter amount to withdraw: ")
 			var withdrawAmount float64
 			fmt.Scan(&withdrawAmount)
 			if withdrawAmount <= 0 {
 				fmt.Println("Invalid withdrawal amount. Withdrawal must be greater than zero.")
-				return
+				continue
 			}
 			if withdrawAmount > accountBalance {
 				fmt.Println("Insufficient funds!")
-				return
+				continue
 			}
 			accountBalance -= withdrawAmount
 			fmt.Println("Withdrawal successful! Your new balance is:", accountBalance)
-		} else {
+			writeBalanceToFile(accountBalance)
+
+		default:
 			fmt.Println("Thank you for using Go Bank. Goodbye!")
-			break
+			return
 		}
 	}
-	fmt.Println("Session ended. Thank you for using Go Bank. Goodbye!")
 }
