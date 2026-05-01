@@ -1,11 +1,29 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+	"os"
+)
+
+const accountBalanceFile = "balance.txt"
 
 func main() {
-	revenue := getUserInput("Revenue: ")
-	expenses := getUserInput("Expenses: ")
-	taxRate := getUserInput("Tax Rate: ")
+	revenue, err := getUserInput("Revenue: ")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	expenses, err := getUserInput("Expenses: ")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	taxRate, err := getUserInput("Tax Rate: ")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
 
 	ebt, profit, ratio := calculateFinancials(revenue, expenses, taxRate)
 
@@ -13,13 +31,17 @@ func main() {
 	fmt.Printf("Profit: %.2f\n", profit)
 	fmt.Printf("Ratio: %.2f\n", ratio)
 
+	storeResult(ebt, profit, ratio)
 }
 
-func getUserInput(infoText string) float64 {
+func getUserInput(infoText string) (float64, error) {
 	var userInput float64
 	fmt.Print(infoText)
 	fmt.Scan(&userInput)
-	return userInput
+	if userInput <= 0 {
+		return 0, errors.New("Input must be a positive number")
+	}
+	return userInput, nil
 }
 
 func calculateFinancials(revenue, expenses, taxRate float64) (ebt, profit, ratio float64) {
@@ -27,4 +49,9 @@ func calculateFinancials(revenue, expenses, taxRate float64) (ebt, profit, ratio
 	profit = ebt * (1 - taxRate/100)
 	ratio = ebt / profit
 	return
+}
+
+func storeResult(ebt, profit, ratio float64) {
+	resultText := fmt.Sprintf("EBT: %.2f\nProfit: %.2f\nRatio: %.2f", ebt, profit, ratio)
+	os.WriteFile(accountBalanceFile, []byte(resultText), 0644)
 }
