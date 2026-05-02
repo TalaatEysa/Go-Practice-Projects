@@ -20,6 +20,10 @@ func main() {
 		return
 	}
 
+	adminUser := user.NewAdmin("admin@example.com", "password123")
+	adminUser.OutputUserData()
+	adminUser.ClearUserName()
+	adminUser.OutputUserData()
 	// ... do something awesome with that gathered data!
 
 	appUser.OutputUserData()
