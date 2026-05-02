@@ -32,15 +32,15 @@ func main() {
 	}
 
 	// ... do something awesome with that gathered data!
-	outputUserData(firstName, lastName, birthdate)
 
-	fmt.Println(firstName, lastName, birthdate)
+	outputUserData(&appUser)
+
 }
 
-func outputUserData(firstName, lastName, birthdate string) {
-	fmt.Println("First Name: ", firstName)
-	fmt.Println("Last Name: ", lastName)
-	fmt.Println("Birthdate: ", birthdate)
+func outputUserData(u *user) {
+	fmt.Println("First Name: ", u.firstName)
+	fmt.Println("Last Name: ", u.lastName)
+	fmt.Println("Birthdate: ", u.birthDate)
 }
 
 func getUserData(promptText string) string {
