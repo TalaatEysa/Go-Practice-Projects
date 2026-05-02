@@ -12,6 +12,17 @@ type user struct {
 	createdAt time.Time
 }
 
+func (u *user) outputUserData() {
+	fmt.Println("First Name: ", u.firstName)
+	fmt.Println("Last Name: ", u.lastName)
+	fmt.Println("Birthdate: ", u.birthDate)
+}
+
+func (u *user) clearUserName() {
+	u.firstName = ""
+	u.lastName = ""
+}
+
 func main() {
 	userFirstName := getUserData("Please enter your first name: ")
 	userLastName := getUserData("Please enter your last name: ")
@@ -33,14 +44,10 @@ func main() {
 
 	// ... do something awesome with that gathered data!
 
-	outputUserData(&appUser)
+	appUser.outputUserData()
+	appUser.clearUserName()
+	appUser.outputUserData()
 
-}
-
-func outputUserData(u *user) {
-	fmt.Println("First Name: ", u.firstName)
-	fmt.Println("Last Name: ", u.lastName)
-	fmt.Println("Birthdate: ", u.birthDate)
 }
 
 func getUserData(promptText string) string {
