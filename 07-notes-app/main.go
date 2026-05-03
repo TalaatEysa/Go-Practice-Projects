@@ -1,38 +1,31 @@
 package main
 
 import (
-	"errors"
 	"fmt"
+
+	"example.com/note/note"
 )
 
 func main() {
-	title, content, err := getNoteData()
+	title, content := getNoteData()
+	userNote, err := note.New(title, content)
 	if err != nil {
 		fmt.Println("Failed to create note:", err)
 		return
 	}
 
 }
-func getNoteData() (string, string, error) {
-	title, err := getUserInput("Note title:")
-	if err != nil {
-		fmt.Println("Error:", err)
-		return "", "", err
-	}
-	content, err := getUserInput("Note content:")
-	if err != nil {
-		fmt.Println("Error:", err)
-		return "", "", err
-	}
-	return title, content, nil
+func getNoteData() (string, string) {
+	title := getUserInput("Note title:")
+
+	content := getUserInput("Note content:")
+
+	return title, content
 }
 
-func getUserInput(prompt string) (string, error) {
+func getUserInput(prompt string) string {
 	fmt.Print(prompt)
 	var value string
 	fmt.Scanln(&value)
-	if value == "" {
-		return "", errors.New("Invalid input")
-	}
-	return value, nil
+	return value
 }
