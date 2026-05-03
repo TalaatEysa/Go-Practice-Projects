@@ -47,7 +47,7 @@ func main() {
 		return
 	}
 	outputData(userNote)
-	
+
 	// err = outputData(userNote)
 	// if err != nil {
 	// 	fmt.Println("Failed to save note")
@@ -94,4 +94,9 @@ func getUserInput(prompt string) string {
 	text = strings.TrimSuffix(text, "\r")
 
 	return text
+}
+
+// func printSomething(data any) {
+func printSomething(data interface{}) {
+	fmt.Println(data)
 }
