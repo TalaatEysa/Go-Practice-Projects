@@ -19,32 +19,41 @@ func main() {
 	title, content := getNoteData()
 	todoText := getUserInput("Todo text:")
 
+	userNote, err := note.New(title, content)
+	if err != nil {
+		fmt.Println("Failed to create note")
+		return
+	}
+
 	userTodo, err := todo.New(todoText)
 	if err != nil {
-		fmt.Println("Failed to create todo:", err)
+		fmt.Println("Failed to create todo")
 		return
 	}
+
 	userTodo.Display()
-	err = userTodo.Save()
+	err = saveData(userTodo)
 	if err != nil {
-		fmt.Println("Failed to save todo:")
+		fmt.Println("Failed to save todo")
 		return
 	}
-	fmt.Println("Todo saved successfully!")
 
-	userNote, err := note.New(title, content)
-
-	if err != nil {
-		fmt.Println("Failed to create note:", err)
-		return
-	}
 	userNote.Display()
-	err = userNote.Save()
+	err = saveData(userNote)
+	if err != nil {
+		fmt.Println("Failed to save note")
+		return
+	}
+}
+
+func saveData(data Saver) error {
+	err := data.Save()
 	if err != nil {
 		fmt.Println("Failed to save note:")
-		return
+		return err
 	}
 	fmt.Println("Note saved successfully!")
+	return nil
 }
 
 func getNoteData() (string, string) {
