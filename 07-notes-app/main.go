@@ -26,18 +26,24 @@ type Outputtable interface {
 }
 
 func main() {
+	printSomething(10)
+	printSomething(3.14)
+	printSomething("Hello")
+
 	title, content := getNoteData()
 	todoText := getUserInput("Todo text:")
-
-	userNote, err := note.New(title, content)
-	if err != nil {
-		fmt.Println("Failed to create note")
-		return
-	}
 
 	userTodo, err := todo.New(todoText)
 	if err != nil {
 		fmt.Println("Failed to create todo")
+		return
+	}
+
+	printSomething(userTodo)
+
+	userNote, err := note.New(title, content)
+	if err != nil {
+		fmt.Println("Failed to create note")
 		return
 	}
 
@@ -97,6 +103,15 @@ func getUserInput(prompt string) string {
 }
 
 // func printSomething(data any) {
-func printSomething(data interface{}) {
-	fmt.Println(data)
+func printSomething(value interface{}) {
+	switch value.(type) {
+	case int:
+		fmt.Println("Integer", value)
+	case float64:
+		fmt.Println("Float", value)
+	case string:
+		fmt.Println("String", value)
+		// default:
+		// fmt.Println("Unknown type")
+	}
 }
