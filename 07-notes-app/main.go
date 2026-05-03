@@ -10,6 +10,11 @@ import (
 	"example.com/note/todo"
 )
 
+type Saver interface {
+	Save() error
+	// Save(int, string) error  //method with parameters
+}
+
 func main() {
 	title, content := getNoteData()
 	todoText := getUserInput("Todo text:")
