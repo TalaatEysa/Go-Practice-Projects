@@ -104,14 +104,30 @@ func getUserInput(prompt string) string {
 
 // func printSomething(data any) {
 func printSomething(value interface{}) {
-	switch value.(type) {
-	case int:
-		fmt.Println("Integer", value)
-	case float64:
-		fmt.Println("Float", value)
-	case string:
-		fmt.Println("String", value)
-		// default:
-		// fmt.Println("Unknown type")
+	typedVal, ok := value.(int)
+	if ok {
+		fmt.Println("Integer", typedVal)
+		return
 	}
+	floatVal, ok := value.(float64)
+	if ok {
+		fmt.Println("Float", floatVal)
+		return
+	}
+	strVal, ok := value.(string)
+	if ok {
+		fmt.Println("String", strVal)
+		return
+	}
+
+	// switch value.(type) {
+	// case int:
+	// 	fmt.Println("Integer", value)
+	// case float64:
+	// 	fmt.Println("Float", value)
+	// case string:
+	// 	fmt.Println("String", value)
+	// 	// default:
+		// fmt.Println("Unknown type")
+	// }
 }
