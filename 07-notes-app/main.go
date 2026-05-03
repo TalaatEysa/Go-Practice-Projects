@@ -7,11 +7,28 @@ import (
 	"strings"
 
 	"example.com/note/note"
+	"example.com/note/todo"
 )
 
 func main() {
 	title, content := getNoteData()
+	todoText := getUserInput("Todo text:")
+
+	userTodo, err := todo.New(todoText)
+	if err != nil {
+		fmt.Println("Failed to create todo:", err)
+		return
+	}
+	userTodo.Display()
+	err = userTodo.Save()
+	if err != nil {
+		fmt.Println("Failed to save todo:")
+		return
+	}
+	fmt.Println("Todo saved successfully!")
+
 	userNote, err := note.New(title, content)
+
 	if err != nil {
 		fmt.Println("Failed to create note:", err)
 		return
@@ -24,6 +41,7 @@ func main() {
 	}
 	fmt.Println("Note saved successfully!")
 }
+
 func getNoteData() (string, string) {
 	title := getUserInput("Note title:")
 
