@@ -29,6 +29,8 @@ func main() {
 	printSomething(10)
 	printSomething(3.14)
 	printSomething("Hello")
+	result := add(5.0, 10.5)
+	fmt.Println("Result:", result)
 
 	title, content := getNoteData()
 	todoText := getUserInput("Todo text:")
@@ -128,6 +130,10 @@ func printSomething(value interface{}) {
 	// case string:
 	// 	fmt.Println("String", value)
 	// 	// default:
-		// fmt.Println("Unknown type")
+	// fmt.Println("Unknown type")
 	// }
+}
+
+func add[T int | float64 | string](a, b T) T {
+	return a + b
 }
