@@ -113,4 +113,15 @@ func main() {
 	products = append(products, Product{title: "Notebook", id: "3", price: 3.49})
 	fmt.Println("Products:", products)
 
+
+	// Unpacking list values
+	fmt.Println("------Unpacking------")
+	duplicatedProducts :=append(products, products...)
+	fmt.Println("Duplicated Products:", duplicatedProducts)
+	// Alternatively:
+	// dupProducts := make([]Product, len(products))
+	// copy(dupProducts, products)
+	// fmt.Println("Duplicated Products:", dupProducts)
+
+
 }
