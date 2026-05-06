@@ -3,13 +3,22 @@ package main
 import "fmt"
 
 func main() {
-	fact := factorial(5)
-	fmt.Println("Factorial:", fact)
+	numbers := []int{1, 10, 15}
+	// sum:= sumup(numbers)
+	// sum := sumup(1, 10, 15)
+	sum:= sumup(numbers...)
+
+	fmt.Println(sum)
+
 }
 
-func factorial(number int) int {
-	if number == 0 {
-		return 1
+// func sumup(numbers []int) int {
+func sumup(numbers ...int) int {
+	sum := 0
+	for _, val := range numbers {
+		sum += val
 	}
-	return number * factorial(number-1)
+	return sum
 }
+
+// use variadic functions
