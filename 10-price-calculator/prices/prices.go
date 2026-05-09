@@ -9,14 +9,17 @@ import (
 
 type TaxIncludedPricesJob struct {
 	IOManager         iomanager.IOManager `json:"-"`
-	TaxRate           float64 `json:"tax_rate"`
-	InputPrices       []float64 `json:"input_prices"`
-	TaxIncludedPrices map[string]string `json:"tax_included_prices"`
+	TaxRate           float64             `json:"tax_rate"`
+	InputPrices       []float64           `json:"input_prices"`
+	TaxIncludedPrices map[string]string   `json:"tax_included_prices"`
 }
 
-func (job *TaxIncludedPricesJob) Process() {
-	job.LoadData()
+func (job *TaxIncludedPricesJob) Process() error {
+	err := job.LoadData()
 
+	if err != nil {
+		return err
+	}
 	result := make(map[string]string)
 
 	for _, price := range job.InputPrices {
@@ -25,28 +28,23 @@ func (job *TaxIncludedPricesJob) Process() {
 	}
 	job.TaxIncludedPrices = result
 
-	err := job.IOManager.WriteResult(job)
-
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
+	return job.IOManager.WriteResult(job)
 }
 
-func (job *TaxIncludedPricesJob) LoadData() {
+func (job *TaxIncludedPricesJob) LoadData() error {
 	lines, err := job.IOManager.ReadLines()
 	if err != nil {
-		fmt.Println(err)
-		return
+		return err
 	}
 	prices, err := conversion.StringsToFloats(lines)
 
 	if err != nil {
-		fmt.Println(err)
-		return
+		return err
 	}
 
 	job.InputPrices = prices
+
+	return nil
 }
 
 func NewTaxIncludedPricesJob(fm iomanager.IOManager, taxRate float64) *TaxIncludedPricesJob {
