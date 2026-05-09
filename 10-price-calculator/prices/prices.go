@@ -8,6 +8,7 @@ import (
 )
 
 type TaxIncludedPricesJob struct {
+	IOManager         filemanager.FileManager
 	TaxRate           float64
 	InputPrices       []float64
 	TaxIncludedPrices map[string]string
@@ -24,7 +25,7 @@ func (job *TaxIncludedPricesJob) Process() {
 	}
 	job.TaxIncludedPrices = result
 
-	err := filemanager.WriteJson(fmt.Sprintf("result_%.0f.json", job.TaxRate*100), job)
+	err := job.IOManager.WriteResult(job)
 
 	if err != nil {
 		fmt.Println(err)
@@ -33,7 +34,7 @@ func (job *TaxIncludedPricesJob) Process() {
 }
 
 func (job *TaxIncludedPricesJob) LoadData() {
-	lines, err := filemanager.ReadLines("prices.txt")
+	lines, err := job.IOManager.ReadLines()
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -48,8 +49,9 @@ func (job *TaxIncludedPricesJob) LoadData() {
 	job.InputPrices = prices
 }
 
-func NewTaxIncludedPricesJob(taxRate float64) *TaxIncludedPricesJob {
+func NewTaxIncludedPricesJob(fm filemanager.FileManager, taxRate float64) *TaxIncludedPricesJob {
 	return &TaxIncludedPricesJob{
+		IOManager:   fm,
 		InputPrices: []float64{10, 20, 30},
 		TaxRate:     taxRate,
 	}
