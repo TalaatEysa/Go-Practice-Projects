@@ -4,7 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strconv"
+
+	"example.com/price-calculator/conversion"
 )
 
 type TaxIncludedPricesJob struct {
@@ -28,7 +29,6 @@ func (job *TaxIncludedPricesJob) LoadData() {
 	if err != nil {
 		fmt.Println("Could not open file")
 		fmt.Println(err)
-		file.Close()
 		return
 	}
 
@@ -47,19 +47,17 @@ func (job *TaxIncludedPricesJob) LoadData() {
 		return
 	}
 
-	prices := make([]float64, len(lines))
-	for lineIndex, line := range lines {
-		floatPrice, err := strconv.ParseFloat(line, 64)
-		if err != nil {
-			fmt.Println("Converting price to float failed.")
-			fmt.Println(err)
-			file.Close()
-			return
-		}
-		prices[lineIndex] = floatPrice
+	prices, err := conversion.StringsToFloats(lines)
+
+	if err != nil {
+		fmt.Println(err)
+		file.Close()
+		return
 	}
 
 	job.InputPrices = prices
+
+	file.Close()
 }
 
 func NewTaxIncludedPricesJob(taxRate float64) *TaxIncludedPricesJob {
