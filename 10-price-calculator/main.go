@@ -10,8 +10,8 @@ import (
 
 func main() {
 	taxRates := []float64{0, 0.07, 0.1, 0.15}
-	doneChans:= make([]chan bool, len(taxRates))
-	errorChans:= make([]chan error, len(taxRates))
+	doneChans := make([]chan bool, len(taxRates))
+	errorChans := make([]chan error, len(taxRates))
 
 	for index, taxRate := range taxRates {
 		doneChans[index] = make(chan bool)
@@ -22,17 +22,15 @@ func main() {
 		priceJob := prices.NewTaxIncludedPricesJob(fm, taxRate)
 		go priceJob.Process(doneChans[index], errorChans[index])
 
-		// if err != nil {
-		// 	fmt.Println("Could not process job")
-		// 	fmt.Println("Error:", err)
-		// }
 	}
-
-	for _, errorChan := range errorChans {
-		<-errorChan
-	}
-
-	for _, doneChan := range doneChans {
-		<-doneChan
+	for index := range taxRates {
+		select {
+		case err := <-errorChans[index]:
+			if err != nil {
+				fmt.Println("Error:", err)
+			}
+		case <-doneChans[index]:
+			fmt.Println("Done")
+		}
 	}
 }
