@@ -14,11 +14,11 @@ type TaxIncludedPricesJob struct {
 	TaxIncludedPrices map[string]string   `json:"tax_included_prices"`
 }
 
-func (job *TaxIncludedPricesJob) Process() error {
+func (job *TaxIncludedPricesJob) Process(doneChan chan bool) {
 	err := job.LoadData()
 
 	if err != nil {
-		return err
+		// return err
 	}
 	result := make(map[string]string)
 
@@ -28,7 +28,9 @@ func (job *TaxIncludedPricesJob) Process() error {
 	}
 	job.TaxIncludedPrices = result
 
-	return job.IOManager.WriteResult(job)
+	job.IOManager.WriteResult(job)
+
+	doneChan <- true
 }
 
 func (job *TaxIncludedPricesJob) LoadData() error {
